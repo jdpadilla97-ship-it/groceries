@@ -26,17 +26,22 @@ const INVENTORY = [
  * @param {Item[]} items
  * @returns {number[]} ids of given items
  */
-function getIds(items) {
-  // TODO
-}
+// function getIds(items) {
+//   // TODO
+//   return items.map((item) => item.id);
+// }
+// console.log(getIds(INVENTORY));
+
 
 /**
  * @param {Item[]} items
  * @returns {string[]} categories of given items
  */
-function getCategories(items) {
-  // TODO
-}
+// function getCategories(items) {
+//   // TODO
+//   return items.map((item) => item.category);
+// }
+// console.log(getCategories(INVENTORY));
 
 /**
  * Vendors often use SKUs (Stock Keeping Units) to manage their inventory.
@@ -47,51 +52,65 @@ function getCategories(items) {
  * @param {Item[]} items
  * @returns {string[]} SKUs of given items
  */
-function getSkus(items) {
-  // TODO
-}
+// function getSkus(items) {
+//   // TODO
+//   return items.map((items) => `${items.id}#${items.name}#${items.name.length}`);
+// }
+// console.log(getSkus(INVENTORY));
+
 
 /**
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
-function getFruits(items) {
-  // TODO
-}
+// function getFruits(items) {
+//   // TODO
+//   return items.filter((item) => item.category === "fruit");
+// }
+// console.log(getFruits(INVENTORY));
 
 /**
  * @param {Item[]} items
  * @param {string} category
  * @returns {Item[]} all items in the given category
  */
-function getItemsByCategory(items, category) {
-  // TODO
-}
+// function getItemsByCategory(items, category) {
+//   // TODO
+//   return items.filter((item) => item.category === category);
+// }
+// console.log(getItemsByCategory(INVENTORY, "dairy"));
+
 
 /**
  * An item is considered "cheap" if its price is $2.50 or less.
  * @param {Item[]} items
  * @returns {Item[]} all cheap items
  */
-function getCheapItems(items) {
-  // TODO
-}
+// function getCheapItems(items) {
+//   // TODO
+//   return items.filter((item) => item.price <= 2.5);
+// }
+// console.log(getCheapItems(INVENTORY));
 
 /**
  * @param {Item[]} items
  * @returns {number} the total quantity of all items given
  */
-function countItems(items) {
-  // TODO
-}
+// function countItems(items) {
+//   // TODO
+//   return items.reduce((total, item) => total + item.quantity, 0);
+// }
+// console.log(countItems(INVENTORY));
 
 /**
  * @param {Item[]} items
  * @returns {number} the cost of purchasing every single item
  */
-function getTotalCost(items) {
-  // TODO
-}
+// function getTotalCost(items) {
+//   // TODO
+//   return items.reduce((total, item) => total + item.price * item.quantity, 0);
+// }
+// console.log(getTotalCost(INVENTORY));
 
 /**
  * @param {Item[]} items
@@ -99,4 +118,12 @@ function getTotalCost(items) {
  */
 function getMostExpensiveItem(items) {
   // TODO
+  return items.reduce((mostExpensive, item) => {
+    if (item.price > mostExpensive.price) {
+      return item;
+    } else {
+      return mostExpensive;
+    }
+  }, items[0]);
 }
+console.log(getMostExpensiveItem(INVENTORY));
